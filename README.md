@@ -1,57 +1,117 @@
-# Akıllı Görüntü İşleme Sistemi
+# 🍎 Akıllı Görüntü İşleme Sistemi
 
-## Proje Hakkında
+Klasik görüntü işleme teknikleri kullanılarak meyvelerdeki bozulma belirtilerinin tespit edilmesini amaçlayan Python tabanlı masaüstü uygulaması.
 
-Bu proje, farklı meyvelerin görüntüleri üzerinde temel ve ileri seviye görüntü işleme tekniklerini uygulamak amacıyla geliştirilmiştir.
+Proje kapsamında elma, muz, portakal ve çilek olmak üzere dört farklı meyve için bağımsız analiz uygulamaları geliştirilmiştir.
 
-Proje kapsamında elma, muz, portakal ve çilek görüntüleri incelenerek çürüme ve küf bölgelerinin tespit edilmesi hedeflenmiştir.
+## 🎯 Projenin Amacı
 
-## Kullanılan Teknolojiler
+Bu projenin amacı, dijital görüntüler üzerinden meyvelerin yüzeyindeki renk değişimlerini, kararmaları, küf oluşumlarını ve şüpheli bölgeleri tespit ederek yaklaşık bozulma oranını hesaplamaktır.
 
-- Python
-- OpenCV
-- NumPy
-- Matplotlib
-- Jupyter Notebook
+Sistem, kullanıcı tarafından seçilen meyve fotoğrafını analiz eder ve şüpheli olarak belirlenen bölgeleri görüntü üzerinde kırmızı renkle işaretler.
 
-## Proje İçeriği
+## 🛠️ Kullanılan Teknolojiler
 
-### 1. Gün – Temel Görüntü İşleme
-- Görüntü okuma ve görüntü özelliklerini inceleme
-- RGB ve renk kanallarını ayırma
-- Görüntü kırpma ve yeniden boyutlandırma
-- Döndürme ve yansıtma
-- Gri tonlama
-- Gaussian Blur
-- Canny kenar tespiti
-- Parlaklık ve karanlık ayarı
+- **Python:** Uygulamanın geliştirilmesi.
+- **OpenCV:** Görüntü işleme ve analiz işlemleri.
+- **NumPy:** Görüntü verilerinin ve piksel hesaplamalarının işlenmesi.
+- **Pillow (PIL):** Görüntülerin masaüstü arayüzünde gösterilmesi.
+- **Tkinter:** Masaüstü kullanıcı arayüzünün oluşturulması.
+- **Jupyter Notebook:** Temel görüntü işleme çalışmalarının gerçekleştirilmesi.
 
-### 2. Gün – Meyve Görüntüsü Analizi
-- Elma, muz, portakal ve çilek görüntülerinin incelenmesi
-- Gri tonlamaya dönüştürme
-- Eşikleme yöntemiyle maske oluşturma
-- Morfolojik işlemlerle maskeleri temizleme
-- Şüpheli bölgelerin belirlenmesi
-- Şüpheli bölge oranlarının hesaplanması
-- Meyvelerin karşılaştırma grafiğinin oluşturulması
+> Projede makine öğrenmesi veya yapay zekâ modeli kullanılmamıştır. Analizler klasik görüntü işleme yöntemlerine dayanmaktadır.
 
-### 3. Gün – Son Düzenlemeler
-- Sonuç görüntülerinin kaydedilmesi
-- Karşılaştırma grafiğinin oluşturulması
-- Proje dosyalarının düzenlenmesi
-- Genel kontrol ve test işlemleri
+## 🍇 Analiz Edilen Meyveler
 
-## Klasör Yapısı
+| Meyve | Analiz edilen belirtiler |
+|---|---|
+| 🍎 Elma | Kahverengi lekeler ve kararmış bölgeler |
+| 🍌 Muz | Kahverengi ve siyah yüzey lekeleri |
+| 🍊 Portakal | Küf, renk değişimleri ve kararmalar |
+| 🍓 Çilek | Kahverengi, koyu ve küflü bölgeler |
 
-- `images/`: Kullanılan meyve görüntüleri
-- `outputs/`: İşlem sonucunda oluşturulan görseller
-- `01_Temel_Goruntu_Isleme.ipynb`: Temel görüntü işleme uygulamaları
-- `02_Meyve_Goruntu_Analizi.ipynb`: Meyve görüntüsü analizleri
+Her meyve için ayrı bir analiz algoritması ve masaüstü uygulaması geliştirilmiştir.
 
-## Not
+## ⚙️ Sistem Nasıl Çalışır?
 
-Muz görüntüsünde şüpheli bölge analizi ve oran hesaplaması yapılmıştır. Kırmızı renkle işaretleme aşaması tamamlanamamıştır.
+1. Kullanıcı ana menüden analiz etmek istediği meyveyi seçer.
+2. İlgili meyvenin analiz penceresi açılır.
+3. Kullanıcı bilgisayarından bir fotoğraf seçer.
+4. OpenCV ile görüntü işleme ve şüpheli bölge tespiti gerçekleştirilir.
+5. Tespit edilen bölgeler orijinal görüntü üzerinde kırmızı renkle gösterilir.
+6. Şüpheli piksel oranı hesaplanarak kullanıcıya sunulur.
 
-## Geliştirici
+**Şüpheli bölge oranı:**
 
-Python ve OpenCV kullanılarak hazırlanmış görüntü işleme dersi projesidir.
+Şüpheli piksel sayısının meyveye ait toplam piksel sayısına bölünmesiyle elde edilir.
+
+## 📁 Proje Dosya Yapısı
+
+```text
+Smart-Image-Processing-System/
+│
+├── images/
+│
+├── outputs/
+│
+├── 01_Temel_Goruntu_Isleme.ipynb
+├── 02_Meyve_Goruntu_Analizi.ipynb
+│
+├── app.py
+├── elma_analiz.py
+├── muz_analiz.py
+├── portakal_analiz.py
+├── cilek_analiz.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## 💻 Kurulum
+
+Projeyi bilgisayarınıza indirin veya klonlayın:
+
+```bash
+git clone https://github.com/mkaanozm/akilli-goruntu-isleme-sistemi.git
+```
+
+Proje klasörüne girin:
+
+```bash
+cd akilli-goruntu-isleme-sistemi
+```
+
+Gerekli kütüphaneleri yükleyin:
+
+```bash
+pip install -r requirements.txt
+```
+
+## ▶️ Uygulamayı Çalıştırma
+
+Ana uygulamayı başlatmak için:
+
+```bash
+python app.py
+```
+
+Ana menü üzerinden dört farklı meyve analiz uygulamasına erişebilirsiniz.
+
+## 📊 Önemli Notlar ve Sınırlılıklar
+
+- Analiz sonuçları görüntüde tespit edilen şüpheli piksel oranını ifade eder.
+- Hesaplanan oran, meyvenin laboratuvar ortamında ölçülmüş kesin çürüme oranı değildir.
+- Işık, gölge, fotoğraf kalitesi ve meyve çeşidi analiz sonuçlarını etkileyebilir.
+- Kullanılan renk eşikleri ve görüntü işleme parametreleri meyve türüne göre farklılık gösterir.
+- Sistem, belirli görüntüler üzerinde test edilmiş klasik görüntü işleme tabanlı bir prototiptir.
+
+## 👨‍💻 Geliştirme
+
+Bu proje, görüntü işleme tekniklerini uygulamalı olarak öğrenmek ve Python ile masaüstü tabanlı bir görüntü analiz sistemi geliştirmek amacıyla hazırlanmıştır.
+
+**Geliştirilen proje:** Akıllı Görüntü İşleme Sistemi
+
+**Programlama dili:** Python
+
+**Yöntem:** Klasik Görüntü İşleme
